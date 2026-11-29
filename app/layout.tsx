@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import {getSiteSettings} from "@/lib/site-data";
 import "./globals.css";
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {\n const settings = await getSiteSettings();\n const icon = settings.siteIcon || undefined;\n return {
  title: "Eagle Mabati Ltd | Roofing Products & Quotations in Kenya",
  description: "Explore roofing profiles and request product information or a quotation from Eagle Mabati Ltd. Nairobi, Embu and customers across Kenya.",
  metadataBase: new URL("https://eagle-mabati-factory-zeta.vercel.app"),
