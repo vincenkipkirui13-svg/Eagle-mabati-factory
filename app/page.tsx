@@ -17,7 +17,7 @@ import { getSiteSettings } from "@/lib/site-data";
 export default async function Home(){
  const settings = await getSiteSettings();
  const wa = "https://wa.me/" + settings.whatsapp + "?text=Hello%20Eagle%20Mabati%2C%20I%20would%20like%20a%20roofing%20quotation.";
- const tel = "tel:+" + settings.whatsapp;
+ const tel = "tel:" + settings.phone.replace(/[^\\d+]/g, "");
  return <main>
   <div className="topbar"><div className="container topbar-inner"><span>Roofing options for homes, businesses and building projects</span><span>Nairobi <i>•</i> Embu <i>•</i> Serving customers countrywide</span></div></div>
   <header className="container nav"><a className="brand" href="#home"><span className="brandmark">E</span><span>EAGLE MABATI<small>LIMITED</small></span></a><nav className="navlinks"><a href="#home">Home</a><a href="#products">Products</a><a href="#about">About us</a><a href="#gallery">Gallery</a><a href="#faqs">FAQs</a><a href="#contact">Contact</a></nav><a className="navcta" href={wa}>Request a quote ↗</a><a className="mobilemenu" href="#contact">Get in touch</a></header>
