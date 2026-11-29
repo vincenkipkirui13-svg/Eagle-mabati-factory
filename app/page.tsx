@@ -1,3 +1,4 @@
+export const dynamic="force-dynamic";
 import {getSiteSettings} from "@/lib/site-data";
 export default async function Home(){
  const s=await getSiteSettings();

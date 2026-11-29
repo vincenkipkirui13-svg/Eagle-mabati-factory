@@ -15,6 +15,14 @@ export async function POST(request:Request){
  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase().slice(0,8)||"jpg";
  const prefix=kind==="gallery"?"photos": "assets/"+kind;
  const blob=await put("eagle-site/"+prefix+"/"+randomUUID()+"."+ext,file,{access:"public",addRandomSuffix:false,contentType:file.type});
+ if(kind==="product"){
+  const index=Number(form.get("productIndex"));
+  const current=await getSiteSettings();
+  if(!Number.isInteger(index)||index<0||index>=current.products.length)return NextResponse.json({error:"Product not found. Refresh the dashboard and try again."},{status:400});
+  const products=current.products.map((product,i)=>i===index?{...product,image:blob.url}:product);
+  const updated={...current,products};
+  await put("eagle-site/settings/"+Date.now()+"-"+randomUUID()+".json",JSON.stringify(updated),{access:"public",contentType:"application/json",addRandomSuffix:false});
+ }
  return NextResponse.json({url:blob.url,pathname:blob.pathname})
 }
 export async function DELETE(request:Request){
