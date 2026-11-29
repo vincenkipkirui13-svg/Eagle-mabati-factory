@@ -7,12 +7,12 @@ export const runtime="nodejs";export const dynamic="force-dynamic";
 export async function GET(){if(!(await isAdmin()))return NextResponse.json({error:"Unauthorized"},{status:401});const s=await getSiteSettings();const r=await list({prefix:"eagle-site/photos/"});const paths=new Map(r.blobs.map(b=>[b.url,b.pathname]));return NextResponse.json({photos:s.photos.map(url=>({url,pathname:paths.get(url)||""}))})}
 export async function POST(request:Request){
  if(!(await isAdmin()))return NextResponse.json({error:"Unauthorized"},{status:401});
- const form=await request.formData(),file=form.get("file");
+ const form=await request.formData(),file=form.get("file"),kind=String(form.get("kind")||"gallery");\n if(!["gallery","hero","icon"].includes(kind))return NextResponse.json({error:"Invalid image type."},{status:400});
  if(!(file instanceof File))return NextResponse.json({error:"Choose an image first."},{status:400});
  if(!file.type.startsWith("image/"))return NextResponse.json({error:"Only image files are allowed."},{status:400});
  if(file.size>8*1024*1024)return NextResponse.json({error:"Each image must be 8 MB or smaller."},{status:400});
  const ext=(file.name.split(".").pop()||"jpg").replace(/[^a-z0-9]/gi,"").toLowerCase().slice(0,8)||"jpg";
- const blob=await put("eagle-site/photos/"+randomUUID()+"."+ext,file,{access:"public",addRandomSuffix:false,contentType:file.type});
+ const prefix=kind==="gallery"?"photos": "assets/"+kind;\n const blob=await put("eagle-site/"+prefix+"/"+randomUUID()+"."+ext,file,{access:"public",addRandomSuffix:false,contentType:file.type});
  return NextResponse.json({url:blob.url,pathname:blob.pathname})
 }
 export async function DELETE(request:Request){

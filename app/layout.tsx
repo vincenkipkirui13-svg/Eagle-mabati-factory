@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata } from "next";\nimport {getSiteSettings} from "@/lib/site-data";
 import "./globals.css";
 export const metadata: Metadata = {
  title: "Eagle Mabati Ltd | Roofing Products & Quotations in Kenya",

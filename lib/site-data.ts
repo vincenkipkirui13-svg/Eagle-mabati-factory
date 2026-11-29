@@ -4,13 +4,13 @@ export type Testimonial = { name:string; location:string; quote:string; rating:n
 export type FAQ = { question:string; answer:string; active:boolean };
 export type SiteSettings = {
  whatsapp:string; phone:string; email:string; location:string; delivery:string;
- heroTitle:string; heroText:string; aboutTitle:string; aboutText:string;
+ heroTitle:string; heroText:string; heroImage:string; siteIcon:string; aboutTitle:string; aboutText:string;
  photos:string[]; products:Product[]; faqs:FAQ[]; testimonials:Testimonial[];
 };
 export const defaultSettings:SiteSettings = {
  whatsapp:"254751993244", phone:"0751 993 244", email:"eaglemabatifactory@gmail.com",
  location:"Nairobi and Embu, Kenya", delivery:"Enquiries welcome from customers across Kenya.",
- heroTitle:"Give your building a roof that stands strong.",
+ heroTitle:"Give your building a roof that stands strong.",\n heroImage:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85",\n siteIcon:"",
  heroText:"Explore roofing profiles for homes, businesses and construction projects. Get product guidance and request a quotation.",
  aboutTitle:"Roofing conversations made straightforward.",
  aboutText:"Eagle Mabati Ltd serves customers looking for roofing products for residential, commercial and other construction projects. Contact our team to discuss your requirements.",
