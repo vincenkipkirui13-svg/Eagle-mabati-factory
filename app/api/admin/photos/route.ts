@@ -2,12 +2,15 @@ import { NextResponse } from "next/server";
 import { put, del, list } from "@vercel/blob";
 import { randomUUID } from "crypto";
 import { isAdmin } from "@/lib/admin-auth";
+import { getSiteSettings } from "@/lib/site-data";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function GET() {
   if (!(await isAdmin())) return NextResponse.json({error:"Unauthorized"},{status:401});
+  const settings = await getSiteSettings();
   const result = await list({ prefix:"eagle-site/photos/" });
-  return NextResponse.json({ photos: result.blobs.map(b=>({url:b.url, pathname:b.pathname})) });
+  const paths = new Map(result.blobs.map(b=>[b.url,b.pathname]));
+  return NextResponse.json({ photos: settings.photos.map(url=>({url,pathname:paths.get(url)||""})) });
 }
 export async function POST(request: Request) {
   if (!(await isAdmin())) return NextResponse.json({error:"Unauthorized"},{status:401});
@@ -23,11 +26,17 @@ export async function POST(request: Request) {
 export async function DELETE(request: Request) {
   if (!(await isAdmin())) return NextResponse.json({error:"Unauthorized"},{status:401});
   const body = await request.json().catch(()=>({}));
+  const url = String(body.url || "");
+  if (!url) return NextResponse.json({error:"Invalid photo."},{status:400});
+  const current = await getSiteSettings();
+  if (!current.photos.includes(url)) return NextResponse.json({error:"Photo not found."},{status:404});
   const pathname = String(body.pathname || "");
-  if (!pathname.startsWith("eagle-site/photos/")) return NextResponse.json({error:"Invalid photo."},{status:400});
-  const result = await list({ prefix:pathname, limit:1 });
-  const blob = result.blobs.find(b=>b.pathname===pathname);
-  if (!blob) return NextResponse.json({error:"Photo not found."},{status:404});
-  await del(blob.url);
+  if (pathname.startsWith("eagle-site/photos/")) {
+    const result = await list({ prefix:pathname, limit:1 });
+    const blob = result.blobs.find(b=>b.pathname===pathname);
+    if (blob) await del(blob.url);
+  }
+  const updated = {...current, photos:current.photos.filter(photo=>photo!==url)};
+  await put("eagle-site/site-settings.json", JSON.stringify(updated), { access:"public", contentType:"application/json", addRandomSuffix:false, allowOverwrite:true });
   return NextResponse.json({success:true});
 }
