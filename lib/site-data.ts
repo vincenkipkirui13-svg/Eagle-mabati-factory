@@ -12,7 +12,7 @@ export const defaultSettings:SiteSettings = {
  location:"Nairobi and Embu, Kenya", delivery:"Enquiries welcome from customers across Kenya.",
  heroTitle:"Give your building a roof that stands strong.",
  heroImage:"",
- siteIcon:"",
+ siteIcon:"", aboutImage:"",
  heroText:"Explore roofing profiles for homes, businesses and construction projects. Get product guidance and request a quotation.",
  aboutTitle:"Roofing conversations made straightforward.",
  aboutText:"Eagle Mabati Ltd serves customers looking for roofing products for residential, commercial and other construction projects. Contact our team to discuss your requirements.",
@@ -42,7 +42,7 @@ export async function getSiteSettings():Promise<SiteSettings>{
   const v=await response.json();
   return {
    ...defaultSettings,...v,
-   whatsapp:String(v.whatsapp||defaultSettings.whatsapp).replace(/\\D/g,""),
+   whatsapp:String(v.whatsapp||defaultSettings.whatsapp).replace(/\D/g,""),
    phone:String(v.phone||defaultSettings.phone),
    photos:Array.isArray(v.photos)?v.photos.filter((x:unknown)=>typeof x==="string"&&!x.includes("images.unsplash.com")).slice(0,30):[],
    heroImage:typeof v.heroImage==="string"&&!v.heroImage.includes("images.unsplash.com")?v.heroImage:"",
