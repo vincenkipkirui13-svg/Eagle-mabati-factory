@@ -8,7 +8,7 @@ export async function GET(){if(!(await isAdmin()))return NextResponse.json({erro
 export async function POST(request:Request){
  if(!(await isAdmin()))return NextResponse.json({error:"Unauthorized"},{status:401});
  const form=await request.formData(),file=form.get("file"),kind=String(form.get("kind")||"gallery");
- if(!["gallery","hero","icon","product"].includes(kind))return NextResponse.json({error:"Invalid image type."},{status:400});
+ if(!["gallery","hero","icon","product","about"].includes(kind))return NextResponse.json({error:"Invalid image type."},{status:400});
  if(!(file instanceof File))return NextResponse.json({error:"Choose an image first."},{status:400});
  if(!file.type.startsWith("image/"))return NextResponse.json({error:"Only image files are allowed."},{status:400});
  if(file.size>8*1024*1024)return NextResponse.json({error:"Each image must be 8 MB or smaller."},{status:400});

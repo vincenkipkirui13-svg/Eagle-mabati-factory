@@ -4,7 +4,7 @@ export type Testimonial = { name:string; location:string; quote:string; rating:n
 export type FAQ = { question:string; answer:string; active:boolean };
 export type SiteSettings = {
  whatsapp:string; phone:string; email:string; location:string; delivery:string;
- heroTitle:string; heroText:string; heroImage:string; siteIcon:string; aboutTitle:string; aboutText:string;
+ heroTitle:string; heroText:string; heroImage:string; siteIcon:string; aboutImage:string; aboutTitle:string; aboutText:string;
  photos:string[]; products:Product[]; faqs:FAQ[]; testimonials:Testimonial[];
 };
 export const defaultSettings:SiteSettings = {
@@ -45,7 +45,7 @@ export async function getSiteSettings():Promise<SiteSettings>{
    whatsapp:String(v.whatsapp||defaultSettings.whatsapp).replace(/\\D/g,""),
    phone:String(v.phone||defaultSettings.phone),
    photos:Array.isArray(v.photos)?v.photos.filter((x:unknown)=>typeof x==="string"&&!x.includes("images.unsplash.com")).slice(0,30):[],
-   heroImage:typeof v.heroImage==="string"&&!v.heroImage.includes("images.unsplash.com")?v.heroImage:"",
+   heroImage:typeof v.heroImage==="string"&&!v.heroImage.includes("images.unsplash.com")?v.heroImage:"",\n   aboutImage:typeof v.aboutImage==="string"?v.aboutImage:"",
    products:(Array.isArray(v.products)?v.products:defaultSettings.products).map((p:Product)=>({...p,image:typeof p.image==="string"&&!p.image.includes("images.unsplash.com")?p.image:""})),
    faqs:Array.isArray(v.faqs)?v.faqs:defaultSettings.faqs,
    testimonials:Array.isArray(v.testimonials)?v.testimonials:defaultSettings.testimonials
