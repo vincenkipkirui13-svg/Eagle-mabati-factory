@@ -18,6 +18,6 @@ export async function PUT(request: Request) {
   const current = await getSiteSettings();
   const photos = Array.isArray(body.photos) ? body.photos.filter((x:unknown)=>typeof x==="string").slice(0,30) : current.photos;
   const value = { whatsapp, phone, photos };
-  await put("eagle-site/site-settings.json", JSON.stringify(value), { access:"public", contentType:"application/json", addRandomSuffix:false, allowOverwrite:true });
+  await put("eagle-site/site-settings.json", JSON.stringify(value), { access:"public", contentType:"application/json", addRandomSuffix:false });
   return NextResponse.json(value);
 }
