@@ -37,6 +37,6 @@ export async function DELETE(request: Request) {
     if (blob) await del(blob.url);
   }
   const updated = {...current, photos:current.photos.filter(photo=>photo!==url)};
-  await put("eagle-site/site-settings.json", JSON.stringify(updated), { access:"public", contentType:"application/json", addRandomSuffix:false, allowOverwrite:true });
+  await put("eagle-site/site-settings.json", JSON.stringify(updated), { access:"public", contentType:"application/json", addRandomSuffix:false });
   return NextResponse.json({success:true});
 }
