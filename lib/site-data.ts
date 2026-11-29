@@ -44,9 +44,9 @@ export async function getSiteSettings():Promise<SiteSettings>{
    ...defaultSettings,...v,
    whatsapp:String(v.whatsapp||defaultSettings.whatsapp).replace(/\\D/g,""),
    phone:String(v.phone||defaultSettings.phone),
-   photos:[],
-   heroImage:"",
-   products:(Array.isArray(v.products)?v.products:defaultSettings.products).map((p:Product)=>({...p,image:""})),
+   photos:Array.isArray(v.photos)?v.photos.filter((x:unknown)=>typeof x==="string"&&!x.includes("images.unsplash.com")).slice(0,30):[],
+   heroImage:typeof v.heroImage==="string"&&!v.heroImage.includes("images.unsplash.com")?v.heroImage:"",
+   products:(Array.isArray(v.products)?v.products:defaultSettings.products).map((p:Product)=>({...p,image:typeof p.image==="string"&&!p.image.includes("images.unsplash.com")?p.image:""})),
    faqs:Array.isArray(v.faqs)?v.faqs:defaultSettings.faqs,
    testimonials:Array.isArray(v.testimonials)?v.testimonials:defaultSettings.testimonials
   };
